@@ -17,16 +17,16 @@
 <style>
 :root{--ink:#20322d;--accent:#27654f;--muted:#62736c;--line:#dce8e1;--surface:#f5faf7}
 *{box-sizing:border-box}body{font:17px/1.75 "DM Sans",system-ui,sans-serif;color:var(--ink);background:#fff;margin:0}
-main{max-width:920px;margin:auto;padding:40px 28px 64px}a{color:var(--accent);text-underline-offset:4px}
-.home{font-size:14px;text-decoration:none;font-weight:600}.hero{padding:50px 0 28px;border-bottom:1px solid var(--line)}
-h1{font:700 clamp(30px,5vw,48px)/1.16 Manrope,system-ui,sans-serif;letter-spacing:-.045em;margin:10px 0 22px;text-wrap:balance}
+main{max-width:1000px;margin:auto;padding:24px 28px 64px}a{color:var(--accent);text-underline-offset:4px}
+.home{font-size:14px;text-decoration:none;font-weight:600}.hero{padding:12px 0 16px;border-bottom:1px solid var(--line)}
+h1{font:700 clamp(26px,4vw,36px)/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.045em;margin:8px 0 12px;text-wrap:balance}
 .author{font-weight:600;margin:0}.meta{color:var(--muted);font-size:14px;margin:0}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}.actions a{display:inline-flex;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0}.actions a{display:inline-flex;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;align-items:center}
 .actions .primary{background:var(--accent);color:white;border-color:var(--accent)}
 figure{margin:32px 0;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 figure img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}figcaption{font-size:13px;color:var(--muted);line-height:1.5;text-align:center;margin-top:13px}
-h2{font:700 22px/1.4 Manrope,system-ui,sans-serif;margin:35px 0 12px;letter-spacing:-.025em}p{margin:0 0 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace;background:var(--surface);border:1px solid var(--line);padding:18px;border-radius:12px}
-@media(max-width:600px){main{padding:26px 20px 40px}.hero{padding-top:32px}figure{padding:9px;border-radius:10px}body{font-size:16px}}
+h2{font:700 22px/1.4 Manrope,system-ui,sans-serif;margin:24px 0 10px;letter-spacing:-.025em}p{margin:0 0 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace;background:var(--surface);border:1px solid var(--line);padding:18px;border-radius:12px}
+@media(max-width:600px){main{padding:18px 20px 40px}.hero{padding-top:12px}figure{padding:9px;border-radius:10px}body{font-size:16px}}
 </style>
 </head>
 <body>
@@ -34,17 +34,17 @@ h2{font:700 22px/1.4 Manrope,system-ui,sans-serif;margin:35px 0 12px;letter-spac
 <a class="home" href="https://satyapriyakrishna.com/#working-papers">← Satyapriya Krishna · Research</a>
 <article>
 <header class="hero">
-<p class="meta">Working draft · 2026</p>
+<p class="meta">Working draft · <time datetime="2026-11-11">November 11, 2026</time></p>
 <h1>From Threat to Safeguard: A Survey of Agentic Safety Research Through the Lens of Threat Modeling</h1>
 <p class="author">Satyapriya Krishna</p>
 <div class="actions"><a class="primary" href="From_Threat_to_Safeguard.pdf">Read the paper (PDF)</a><a href="https://github.com/y12uc231/from-threat-to-safeguard">GitHub repository</a><a href="#citation">Cite this paper</a></div>
 </header>
+<h2 id="abstract">Abstract</h2>
+<p>Large language model (LLM) agents now act with delegated authority: they read mail, make purchases, run code in real repositories and negotiate with other agents. Research on their safety has grown quickly and is largely organized around benchmarks. A benchmark measures how often an agent fails on a set of tasks, but it leaves open other questions practitioners face when they deploy an agent. Given what the agent can access and do, there are several ways it could cause harm: through instructions an attacker hides in the content it reads, through a user who misuses it, through its own mistakes or goals, through its interactions with other agents, or through a gap in the sandbox and permissions around it. Has anyone measured how often each of these harms occurs in a deployment like theirs? And does a safeguard exist that has held up when someone other than its designers tried to break it? To show how far current research answers these questions, we survey agentic safety research through the lens of threat modeling. The survey makes three contributions: (1) a map that groups the ways an agent can cause harm into six families and 24 threat vectors and places 1036 works under the vectors and lifecycle stages (identification, evaluation or mitigation) they address; (2) a status report that traces each vector from identification to mitigation; and (3) for each vector, the weakest link in this chain and the most common open problems. The status report finds that 20 of the 24 vectors have an independent evaluation of a mitigation. In only 12 of them did a mitigation pass that evaluation. Independent adaptive attacks, drawn from 26 studies, degraded the targeted safeguards in 8 of the 13 vectors where we found them. In the documents we collected, sandbox and permission failures and failures without an attacker make up a larger share of incident reports than of evaluation studies (20.8% against 4.6% and 37.7% against 22.7%). Across the corpus, authors most often call for tests against stronger and adaptive attackers.</p>
 <figure>
   <a href="threat-taxonomy.svg"><img src="threat-taxonomy.svg" width="968" height="808" alt="Figure 1: Six threat families and 24 threat vectors, with markers indicating the status of mitigation evaluations and adaptive attacks."></a>
   <figcaption>Figure 1 from the paper. Threat taxonomy and the strength of evidence for each vector’s mitigation.</figcaption>
 </figure>
-<h2>Abstract</h2>
-<p>Large language model (LLM) agents now act with delegated authority: they read mail, make purchases, run code in real repositories and negotiate with other agents. Research on their safety has grown quickly and is largely organized around benchmarks. A benchmark measures how often an agent fails on a set of tasks, but it leaves open other questions practitioners face when they deploy an agent. Given what the agent can access and do, there are several ways it could cause harm: through instructions an attacker hides in the content it reads, through a user who misuses it, through its own mistakes or goals, through its interactions with other agents, or through a gap in the sandbox and permissions around it. Has anyone measured how often each of these harms occurs in a deployment like theirs? And does a safeguard exist that has held up when someone other than its designers tried to break it? To show how far current research answers these questions, we survey agentic safety research through the lens of threat modeling. The survey makes three contributions: (1) a map that groups the ways an agent can cause harm into six families and 24 threat vectors and places 1036 works under the vectors and lifecycle stages (identification, evaluation or mitigation) they address; (2) a status report that traces each vector from identification to mitigation; and (3) for each vector, the weakest link in this chain and the most common open problems. The status report finds that 20 of the 24 vectors have an independent evaluation of a mitigation. In only 12 of them did a mitigation pass that evaluation. Independent adaptive attacks, drawn from 26 studies, degraded the targeted safeguards in 8 of the 13 vectors where we found them. In the documents we collected, sandbox and permission failures and failures without an attacker make up a larger share of incident reports than of evaluation studies (20.8% against 4.6% and 37.7% against 22.7%). Across the corpus, authors most often call for tests against stronger and adaptive attackers.</p>
 <h2 id="citation">Citation</h2>
 <pre>@misc{krishna2026threat,
   title = {From Threat to Safeguard: A Survey of Agentic Safety Research Through the Lens of Threat Modeling},
